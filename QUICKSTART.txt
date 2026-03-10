@@ -1,0 +1,234 @@
+🚀 DROPSHIP AI - SETUP EN 10 MINUTOS
+
+════════════════════════════════════════════════════════════════════════════════
+
+PASO 1: OBTENER CLAVES DE API (5 min)
+─────────────────────────────────────
+
+Necesitas estas 6 claves. Cópialas desde:
+
+1️⃣  ZAPIER_API_KEY
+    → https://zapier.com/app/settings/api
+    → Crea una "Zapier CLI App"
+    → Copia el token
+
+2️⃣  SHOPIFY_ACCESS_TOKEN
+    → Tu Shopify Admin > Apps and integrations > Develop Apps
+    → Crea una App Custom
+    → Get Credentials > Display Access Tokens
+    → Copia "Admin API access token" (empieza con "shpat_")
+
+3️⃣  META_ACCESS_TOKEN
+    → Facebook Business Manager > Settings > Users and Permissions > System Users
+    → Genera token con permisos ads_management
+    → Copia el token de acceso
+
+4️⃣  TIKTOK_ACCESS_TOKEN
+    → TikTok Ads Manager > Settings > API Tools
+    → Create App
+    → Copia el Access Token
+
+5️⃣  ANTHROPIC_API_KEY
+    → https://console.anthropic.com/keys
+    → Create Key
+    → Copia la key
+
+6️⃣  HELIUM10_API_KEY (opcional pero recomendado)
+    → https://www.helium10.com/app/settings/api
+    → Generate API Key
+
+════════════════════════════════════════════════════════════════════════════════
+
+PASO 2: CONFIGURAR .env.dropship (2 min)
+────────────────────────────────────────
+
+Abre con editor (VSCode, Notepad++) el archivo:
+  c:\Users\anton\Documents\AutoHotkey\.env.dropship
+
+Encontrarás líneas como:
+  ZAPIER_API_KEY=your-zapier-api-key-here
+
+REEMPLAZA "your-..." con tus claves reales:
+
+  ZAPIER_API_KEY=zp_1a2b3c4d5e6f...
+  SHOPIFY_ACCESS_TOKEN=shpat_abc123...
+  META_ACCESS_TOKEN=your-meta-token...
+  TIKTOK_ACCESS_TOKEN=your-tiktok-token...
+  ANTHROPIC_API_KEY=sk-ant-v0-abc123...
+  HELIUM10_API_KEY=your-helium10-key...
+
+Guarda el archivo (Ctrl+S).
+
+════════════════════════════════════════════════════════════════════════════════
+
+PASO 3: VALIDAR CONFIGURACIÓN (1 min)
+──────────────────────────────────────
+
+Abre PowerShell en tu directorio y ejecuta:
+
+  python test_dropship_config.py
+
+Verás un reporte tipo:
+
+  ✅ CONFIG VÁLIDA - 6/6 claves configuradas
+  ✅ Shopify conectado
+  ✅ Zapier webhook OK
+  ✅ Índices activos
+
+Si ves ❌, vuelve al Paso 2 y revisa las claves.
+
+════════════════════════════════════════════════════════════════════════════════
+
+PASO 4: EJECUTAR AUTO PILOT (2 min)
+───────────────────────────────────
+
+Una vez validado, ejecuta:
+
+  python start_autopilot.py
+
+Te preguntará:
+  - Qué nichos ejecutar: kitchen_gadgets,pet_care,beauty (o Enter para default)
+  - Cuántos días: 7 (o el número que quieras)
+  - Presupuesto diario: $100 (o el que quieras)
+
+Confirma y ¡el auto pilot comienza!
+
+El sistema hará TODO automáticamente:
+  1. Investigará productos via Zapier → Helium10 + GPT
+  2. Creará productos en Shopify
+  3. Lanzará campañas en Meta + TikTok
+  4. Optimizará diariamente (mata perdedores, escala ganadores)
+  5. Genera reportes cada 24 horas
+
+════════════════════════════════════════════════════════════════════════════════
+
+ARCHIVOS CREADOS PARA TI
+────────────────────────
+
+📁 Estructura principal:
+
+  ✅ config_dropship.py          → Configuración centralizada con ÍNDICES
+  ✅ .env.dropship               → Variables de entorno (TUS CLAVES)
+  ✅ shopify_manager.py          → Integración Shopify (multi-store)
+  ✅ zapier_manager.py           → Automación con Zapier
+  ✅ orchestrator.py             → Sistema autónomo principal (el "cerebro")
+  ✅ start_autopilot.py          → Script interactivo para iniciar
+  ✅ test_dropship_config.py     → Valida que todo esté OK
+  ✅ requirements-dropship.txt   → Dependencias mínimas
+  ✅ DROPSHIP_AI_README.md       → Documentación completa
+  ✅ QUICKSTART.txt              → Este archivo
+
+════════════════════════════════════════════════════════════════════════════════
+
+¿QUIERES CAMBIAR LOS PARÁMETROS?
+─────────────────────────────────
+
+Abre .env.dropship y edita estas secciones:
+
+📊 BUSINESS PARAMETERS (márgenes, ROAS, presupuestos):
+  MIN_MARGIN_PERCENT=40
+  MIN_ROAS_THRESHOLD=2.0
+  SCALE_ROAS_THRESHOLD=4.0
+  INITIAL_AD_BUDGET_PER_PRODUCT=100
+  MAX_DAILY_SPEND=500
+
+📍 ÍNDICES ACTIVOS (nichos y productos):
+  ACTIVE_NICHES=kitchen_gadgets,pet_care,beauty,fitness
+
+🎯 CUENTAS MÚLTIPLES:
+  META_AD_ACCOUNT_1=act_xxx
+  META_AD_ACCOUNT_2=act_yyy
+  TIKTOK_ADVERTISER_ID=xxx
+  TIKTOK_ADVERTISER_ID_2=yyy
+
+════════════════════════════════════════════════════════════════════════════════
+
+TROUBLESHOOTING RÁPIDO
+──────────────────────
+
+Problem:
+  "ModuleNotFoundError: No module named 'anthropic'"
+  
+Solution:
+  pip install -r requirements-dropship.txt
+
+---
+
+Problem:
+  "MISSING SHOPIFY_ACCESS_TOKEN"
+  
+Solution:
+  Verifica que el token en .env.dropship no sea vacío
+  Debe empezar con "shpat_"
+
+---
+
+Problem:
+  "ROAS very low / products being killed"
+  
+Solution:
+  Baja MIN_MARGIN_PERCENT en .env.dropship
+  Ej: MIN_MARGIN_PERCENT=35 (en lugar de 40)
+
+---
+
+Problem:
+  "Demasiados ads failing"
+  
+Solution:
+  Verifica que META_ACCESS_TOKEN y TIKTOK_ACCESS_TOKEN sean válidos
+  Ejecuta: python test_dropship_config.py
+
+════════════════════════════════════════════════════════════════════════════════
+
+PRÓXIMOS PASOS DESPUÉS DEL SETUP
+─────────────────────────────────
+
+✅ Day 1-3: Ejecuta con 1 nicho pequeño + presupuesto bajo ($50/día)
+            Valida que funcione todo
+
+✅ Day 4-7: Agrega 2-3 nichos más
+            Aumenta presupuesto a $100-200/día
+
+✅ Week 2+: Escala a $500+/día
+           Monitore ROAS > 3.0x
+           Mata nichos con ROAS < 2.5x
+
+✅ Month 2: Múltiples tiendas Shopify (store 1, 2, 3)
+           Acelera a $1000+/día
+           Target: $10k-100k/mes
+
+════════════════════════════════════════════════════════════════════════════════
+
+DOCUMENTACIÓN COMPLETA
+──────────────────────
+
+Lee: DROPSHIP_AI_README.md (en tu carpeta)
+
+Contiene:
+  • Estructura detallada del proyecto
+  • APIs soportadas
+  • Ejemplos de código
+  • Guías de configuración por servicio
+  • Fórmulas de cálculo (margen, ROAS, etc.)
+
+════════════════════════════════════════════════════════════════════════════════
+
+LISTO? 
+
+Ejecuta esto ahora:
+
+  python test_dropship_config.py
+  
+Si ves ✅ READY, entonces:
+
+  python start_autopilot.py
+
+¡Y tu dropshipping autónomo comienza! 🚀
+
+════════════════════════════════════════════════════════════════════════════════
+
+Questions?
+Email soportado en DROPSHIP_AI_README.md
+
+¡A volar! 🎯💰

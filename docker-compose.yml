@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  nexus-secrets:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: nexus-secrets-service
+    ports:
+      - "5000:5000"
+    environment:
+      - SECRETS_API_TOKEN=${SECRETS_API_TOKEN:-change-this-token}
+      - FLASK_DEBUG=${FLASK_DEBUG:-false}
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - ./keys:/app/keys
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 5s
+    networks:
+      - nexus-network
+    labels:
+      com.nexus.service: "secrets"
+      com.nexus.version: "1.0"
+
+volumes:
+  nexus-keys:
+    driver: local
+
+networks:
+  nexus-network:
+    driver: bridge
